@@ -9,9 +9,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="slike/ikona-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@700;800&display=swap">
-<link rel="stylesheet" href="igre.css">
+<link rel="stylesheet" href="igre.css?v=2">
 <style>
-#tabla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:2.500cqmin;width:min(100cqw,100cqh,620px);height:min(100cqw,100cqh,620px)}
+#tabla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:10px;--najvise:620px}
+body{--dno:220px}
 #tabla button{padding:0;border-radius:12px;background:#57ad7d}
 #tabla button:not([disabled]):hover{background:#6bbd8e}
 #tabla button[disabled]{cursor:default}
@@ -25,7 +26,6 @@
 #rez{display:flex;gap:16px;font-size:17px}
 #rez b{font:800 22px Gabarito,sans-serif}
 .dno{flex-direction:column}
-@media(orientation:landscape) and (max-height:600px){.dno{flex-direction:row;min-height:0;padding:8px}}
 </style>
 </head>
 <body>
@@ -125,6 +125,6 @@
   nova();
 }
 </script>
-<script src="igre.js"></script>
+<script src="igre.js?v=2"></script>
 </body>
 </html>
