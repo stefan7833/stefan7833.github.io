@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<title>Skandinavka</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Skandinavka sa 100 nivoa na Stefanovom sajtu.">
+<meta name="theme-color" content="#14513a">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../slike/ikona-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@700;800&family=Sofia+Sans+Extra+Condensed:wght@600&display=swap">
+<link rel="stylesheet" href="../../igre.css?v=2">
+<link rel="stylesheet" href="izgled.css?v=1">
+</head>
+<body>
+
+<div id="izbor">
+  <header>
+    <a href="../../#igrice">Nazad</a>
+    <div><button id="ceo" hidden>Ceo ekran</button></div>
+  </header>
+  <main>
+    <h1>Skandinavka</h1>
+    <p id="predjeno"></p>
+    <a id="nastavi" class="glavno"></a>
+    <div id="nivoi"></div>
+    <p>Pređeni nivoi posive. Pamte se na ovom uređaju, u ovom pregledaču.</p>
+  </main>
+</div>
+
+<div id="igra" hidden>
+  <header>
+    <a href="#nivoi">Nivoi</a>
+    <b id="broj"></b>
+    <div><button id="proveri">Proveri</button><button id="otkrij">Otkrij slovo</button></div>
+  </header>
+  <main id="okvir">
+    <div id="mreza"></div>
+    <button id="obrisi">Obriši sve</button>
+  </main>
+  <footer>
+    <p id="opis" aria-live="polite"></p>
+    <div id="tastatura"></div>
+    <div id="kraj" hidden>
+      <a id="sledeci" class="glavno">Sledeći nivo</a>
+      <button id="ponovo">Igraj ponovo</button>
+    </div>
+  </footer>
+</div>
+
+<script src="nivoi.js?v=1"></script>
+<script src="igra.js?v=1"></script>
+<script src="../../igre.js?v=2"></script>
+</body>
+</html>
