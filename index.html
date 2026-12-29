@@ -7,33 +7,36 @@
 <meta name="description" content="Stefanov lični sajt.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 30 16H2z' fill='%23e8432e'/%3E%3Cpath d='M6 16h20v13H6z' fill='%23f3c64b'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@700;800&display=swap">
-<link rel="stylesheet" href="stil.css?v=2">
+<link rel="stylesheet" href="stil.css?v=3">
 </head>
 <body>
 
 <header>
-  <svg class="slika" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <svg class="slika" viewBox="-900 0 3000 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs>
       <linearGradient id="nebo" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--nebo1)"/><stop offset="1" stop-color="var(--nebo2)"/></linearGradient>
       <linearGradient id="trava" x1="0" y1="0" x2="1" y2="1"><stop stop-color="var(--trava1)"/><stop offset="1" stop-color="var(--trava2)"/></linearGradient>
     </defs>
-    <rect width="1200" height="700" fill="url(#nebo)"/>
+    <rect x="-900" width="3000" height="700" fill="url(#nebo)"/>
     <circle cx="985" cy="150" r="58" fill="var(--sunce)"/>
     <g fill="var(--oblak)">
       <path d="M1010 225c4-30 45-34 56-12 18-14 46 0 42 22h30c14 0 14 18 0 18H985c-18 0-14-28 25-28z"/>
       <path class="oblak" d="M700 92c4-20 32-24 42-8 14-8 32 2 30 16h22c10 0 10 13 0 13H682c-13 0-10-21 18-21z"/>
     </g>
-    <path d="M0 455C150 365 280 390 420 440S720 330 900 385s220 5 300-25v340H0z" fill="var(--brdo1)"/>
-    <path d="M0 520c190-70 330-10 500-25s340-70 700-5v210H0z" fill="var(--brdo2)"/>
-    <path d="M0 625c220-35 330-95 620-95s420 40 580 85v90H0z" fill="url(#trava)"/>
+    <path d="M-900 430C-650 340-180 563 0 455C150 365 280 390 420 440S720 330 900 385s220 5 300-25C1400 285 1700 440 2100 380V700H-900z" fill="var(--brdo1)"/>
+    <path d="M-900 500C-650 440-190 590 0 520c190-70 330-10 500-25s340-70 700-5C1500 544 1800 440 2100 500V700H-900z" fill="var(--brdo2)"/>
+    <use href="#drvo" transform="translate(-540 260) scale(.55)"/><use href="#drvo" transform="translate(1230 300) scale(.4)"/><use href="#drvo" transform="translate(1290 262) scale(.5)"/>
+    <path d="M-900 600C-600 600-220 660 0 625c220-35 330-95 620-95s420 40 580 85C1360 660 1800 640 2100 600V700H-900z" fill="url(#trava)"/>
     <!-- staza -->
     <path d="M704 545c12 30-70 45-86 78-12 26 10 50 24 82h112c-26-32-60-58-42-84 18-28 46-40 26-76z" fill="var(--staza)"/>
     <!-- senka kuće -->
     <path d="M640 541h150l-150 30-90-8z" fill="var(--senka)"/>
+    <g id="drvo">
     <!-- drvo -->
     <path d="M452 560c5-40 4-80 3-125h13c-1 45 1 85 8 125z" fill="var(--stablo)"/>
     <path d="M462 300c44 0 62 36 54 64 26 20 16 72-22 78-22 14-50 12-64 0-40-4-52-54-24-78-10-32 14-64 56-64z" fill="var(--krosnja)"/>
     <path d="M462 300c-42 0-66 32-56 64-28 24-16 74 24 78 14 12 42 14 64 0-46 0-66-34-54-66-14-30-6-62 22-76z" fill="var(--krosnja2)"/>
+    </g>
     <!-- kuća -->
     <path d="M640 440h105v108H640z" fill="var(--zid)"/>
     <path d="M745 440h55v104l-55 4z" fill="var(--zid2)"/>
