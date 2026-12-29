@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<title>Zmijica</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Zmijica na Stefanovom sajtu.">
+<meta name="theme-color" content="#14513a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="slike/ikona-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@700;800&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{color-scheme:dark;background:#14513a;color:#fff;font:17px/1.45 Figtree,system-ui,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+header{display:flex;align-items:center;gap:8px 20px;padding:8px max(16px,calc((100vw - 760px)/2))}
+header p{margin:0}
+header b{font:800 24px Gabarito,sans-serif;font-variant-numeric:tabular-nums}
+header div{margin-left:auto;display:flex;gap:8px}
+a{color:inherit;display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:4px}
+button{font:600 17px Figtree,system-ui,sans-serif;min-height:44px;border:0;border-radius:8px;padding:8px 16px;background:#0d3627;color:#fff;cursor:pointer;touch-action:manipulation}
+button:hover{background:#0a2a1f}
+a:focus-visible,button:focus-visible{outline:3px solid #ffd94a;outline-offset:2px}
+main{position:relative;container-type:size;display:grid;place-items:center;margin:0 12px}
+#tabla{position:relative;width:min(100cqw,100cqh);height:min(100cqw,100cqh)}
+canvas{display:block;width:100%;height:100%;border-radius:10px}
+#poruka{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:16px;text-align:center;background:#0d3627d9;border-radius:10px}
+#poruka[hidden],[hidden]{display:none}
+h1{font:800 clamp(34px,9cqw,56px)/1.05 Gabarito,sans-serif;margin:0}
+#poruka p{margin:0;max-width:30ch}
+#kreni{background:#ffd94a;color:#0d2f33;font-size:19px;padding:12px 28px}
+#kreni:hover{background:#ffe683}
+#strelice{display:none;grid-template-columns:repeat(3,72px);justify-content:center;gap:6px;padding:10px 0 14px}
+#strelice button{height:54px;padding:0;display:grid;place-items:center;touch-action:none}
+#strelice button:active{background:#ffd94a;color:#0d2f33}
+#strelice svg{width:26px;height:26px;fill:currentColor}
+#strelice [data-s=gore]{grid-column:2}
+#strelice [data-s=levo]{grid-column:1}
+footer{min-height:12px}
+@media(pointer:coarse) and (orientation:portrait){#strelice{display:grid}}
+header p,header button{white-space:nowrap}
+@media(max-width:430px){div:has(#pauza:not([hidden]))>#ceo{display:none}header{gap:12px;font-size:15px}header b{font-size:20px}}
+</style>
+</head>
+<body>
+<header>
+  <a href="./">Nazad</a>
+  <p>Poeni <b id="poeni" aria-live="polite">0</b></p>
+  <p>Rekord <b id="rekord">0</b></p>
+  <div>
+    <button id="ceo" hidden>Ceo ekran</button>
+    <button id="pauza" hidden>Pauza</button>
+  </div>
+</header>
+<main>
+  <div id="tabla">
+    <canvas id="platno" role="img" aria-label="Tabla za igru: zmijica i jabuka na travi"></canvas>
+    <div id="poruka">
+      <h1 id="naslov">Zmijica</h1>
+      <p id="opis">Skupljaj jabuke i pazi da ne udariš u ivicu ili u sebe. Na telefonu prevlači prstom, na računaru koristi strelice.</p>
+      <button id="kreni">Igraj</button>
+    </div>
+  </div>
+</main>
+<footer>
+  <div id="strelice">
+    <button data-s="gore" aria-label="Gore"><svg viewBox="0 0 24 24"><path d="M12 5l9 13H3z"/></svg></button>
+    <button data-s="levo" aria-label="Levo"><svg viewBox="0 0 24 24"><path d="M5 12l13-9v18z"/></svg></button>
+    <button data-s="dole" aria-label="Dole"><svg viewBox="0 0 24 24"><path d="M12 19L3 6h18z"/></svg></button>
+    <button data-s="desno" aria-label="Desno"><svg viewBox="0 0 24 24"><path d="M19 12L6 21V3z"/></svg></button>
+  </div>
+</footer>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const N = 17;                       // broj polja po strani
+  const SPORO = 190, BRZO = 80;       // trajanje jednog koraka u milisekundama
+  const SMER = { gore: [0, -1], dole: [0, 1], levo: [-1, 0], desno: [1, 0] };
+  const TASTER = {
+    ArrowUp: 'gore', ArrowDown: 'dole', ArrowLeft: 'levo', ArrowRight: 'desno',
+    KeyW: 'gore', KeyS: 'dole', KeyA: 'levo', KeyD: 'desno',
+  };
+  const platno = $('platno'), c = platno.getContext('2d');
+
+  let stanje = 'start', zmija, rep, smer, red, jabuka, poeni, proslo = 0, pre = 0;
+  let rekord = 0;
+  try { rekord = +localStorage.getItem('zmijica-rekord') || 0; } catch {}
+  $('rekord').textContent = rekord;
+
+  const nova = () => {
+    zmija = [[8, 8], [7, 8], [6, 8]];
+    rep = [5, 8];                     // polje koje je rep upravo napustio
+    smer = 'desno'; red = []; poeni = 0; proslo = 0;
+    $('poeni').textContent = 0;
+    spustiJabuku();
+  };
+
+  const spustiJabuku = () => {
+    const slobodna = [];
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++)
+      if (!zmija.some(p => p[0] === x && p[1] === y)) slobodna.push([x, y]);
+    jabuka = slobodna[Math.floor(Math.random() * slobodna.length)];
+  };
+
+  const poruka = (naslov, opis, dugme) => {
+    $('naslov').textContent = naslov;
+    $('opis').textContent = opis;
+    $('kreni').textContent = dugme;
+    $('poruka').hidden = false;
+    $('pauza').hidden = true;
+    $('kreni').focus({ preventScroll: true });
+  };
+
+  const kreni = () => {
+    if (stanje === 'igra') return;
+    if (stanje !== 'pauza') nova();
+    stanje = 'igra';
+    $('poruka').hidden = true;
+    $('pauza').hidden = false;
+    document.activeElement?.blur();
+  };
+
+  const pauziraj = () => {
+    if (stanje !== 'igra') return;
+    stanje = 'pauza';
+    poruka('Pauza', 'Zmijica čeka.', 'Nastavi');
+  };
+
+  const kraj = pobeda => {
+    stanje = 'kraj';
+    const novi = poeni > rekord;
+    if (novi) {
+      rekord = poeni;
+      $('rekord').textContent = rekord;
+      try { localStorage.setItem('zmijica-rekord', rekord); } catch {}
+    }
+    poruka(pobeda ? 'Pobeda!' : 'Kraj igre', `Poeni: ${poeni}.` + (novi ? ' To je novi rekord!' : ''), 'Igraj ponovo');
+  };
+
+  const skreni = s => {
+    if (stanje !== 'igra' || red.length > 1) return;
+    const [ax, ay] = SMER[red.at(-1) || smer], [bx, by] = SMER[s];
+    if (ax * bx + ay * by === 0) red.push(s);   // samo pod pravim uglom
+  };
+
+  const korak = () => {
+    smer = red.shift() || smer;
+    const x = zmija[0][0] + SMER[smer][0], y = zmija[0][1] + SMER[smer][1];
+    const jede = jabuka[0] === x && jabuka[1] === y;
+    const telo = jede ? zmija : zmija.slice(0, -1);
+    if (x < 0 || y < 0 || x >= N || y >= N || telo.some(p => p[0] === x && p[1] === y)) return kraj(false);
+    rep = zmija.at(-1);
+    zmija = [[x, y], ...telo];
+    if (jede) {
+      $('poeni').textContent = ++poeni;
+      if (zmija.length === N * N) return kraj(true);
+      spustiJabuku();
+    }
+  };
+
+  const crtaj = t => {
+    const k = platno.width / N, sred = p => [(p[0] + .5) * k, (p[1] + .5) * k];
+    const izmedju = (a, b) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+    c.fillStyle = '#57ad7d'; c.fillRect(0, 0, platno.width, platno.width);
+    c.fillStyle = '#4fa374';
+    for (let y = 0; y < N; y++) for (let x = y % 2; x < N; x += 2) c.fillRect(x * k, y * k, k + 1, k + 1);
+
+    const [jx, jy] = sred(jabuka);
+    c.fillStyle = '#e8432e'; c.beginPath(); c.arc(jx, jy + k * .05, k * .36, 0, 7); c.fill();
+    c.fillStyle = '#ff8d78'; c.beginPath(); c.arc(jx - k * .12, jy - k * .07, k * .09, 0, 7); c.fill();
+    c.strokeStyle = '#5b3a2c'; c.lineWidth = k * .09; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(jx, jy - k * .25); c.lineTo(jx + k * .08, jy - k * .46); c.stroke();
+
+    const glava = sred(izmedju(zmija[1], zmija[0]));
+    const linija = [glava, ...zmija.slice(1).map(sred), sred(izmedju(rep, zmija.at(-1)))];
+    c.lineJoin = 'round';
+    for (const [boja, debljina] of [['#14513a', .84], ['#ffd94a', .66]]) {
+      c.strokeStyle = boja; c.lineWidth = k * debljina;
+      c.beginPath(); linija.forEach(p => c.lineTo(...p)); c.stroke();
+    }
+    const [sx, sy] = SMER[smer];
+    c.fillStyle = '#ffd94a'; c.beginPath(); c.arc(...glava, k * .42, 0, 7); c.fill();
+    for (const o of [-1, 1]) {
+      const ox = glava[0] + (sx * .12 - sy * .2 * o) * k, oy = glava[1] + (sy * .12 + sx * .2 * o) * k;
+      c.fillStyle = '#fff'; c.beginPath(); c.arc(ox, oy, k * .14, 0, 7); c.fill();
+      c.fillStyle = '#0d2f33'; c.beginPath(); c.arc(ox + sx * k * .05, oy + sy * k * .05, k * .075, 0, 7); c.fill();
+    }
+  };
+
+  const petlja = sada => {
+    const dt = Math.min(sada - pre, 250); pre = sada;
+    const trajanje = Math.max(BRZO, SPORO - poeni * 4);
+    if (stanje === 'igra') {
+      proslo += dt;
+      while (proslo >= trajanje && stanje === 'igra') { proslo -= trajanje; korak(); }
+    }
+    crtaj(stanje === 'kraj' ? 1 : Math.min(1, proslo / trajanje));
+    requestAnimationFrame(petlja);
+  };
+
+  addEventListener('keydown', e => {
+    if (TASTER[e.code]) { e.preventDefault(); skreni(TASTER[e.code]); }
+    else if (e.code === 'KeyP' || e.code === 'Escape') pauziraj();
+    else if (e.code === 'Space' && !e.target.closest('button,a')) { e.preventDefault(); stanje === 'igra' ? pauziraj() : kreni(); }
+  });
+
+  // prevlačenje prstom bilo gde na ekranu
+  let od = null;
+  addEventListener('pointerdown', e => { od = e.target.closest('button,a') ? null : [e.clientX, e.clientY]; });
+  addEventListener('pointermove', e => {
+    if (!od) return;
+    const dx = e.clientX - od[0], dy = e.clientY - od[1];
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 22) return;
+    skreni(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'desno' : 'levo') : (dy > 0 ? 'dole' : 'gore'));
+    od = [e.clientX, e.clientY];
+  });
+  for (const ime of ['pointerup', 'pointercancel']) addEventListener(ime, () => { od = null; });
+  for (const b of document.querySelectorAll('#strelice button')) {
+    b.addEventListener('pointerdown', () => skreni(b.dataset.s));
+    b.addEventListener('click', e => { if (!e.detail) skreni(b.dataset.s); });   // tastatura
+  }
+
+  $('kreni').addEventListener('click', kreni);
+  $('pauza').addEventListener('click', pauziraj);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pauziraj(); });
+
+  const vecCeo = matchMedia('(display-mode: fullscreen)').matches;
+  $('ceo').hidden = !document.fullscreenEnabled || vecCeo;
+  $('ceo').addEventListener('click', () =>
+    (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen({ navigationUI: 'hide' })).catch(() => {}));
+  document.addEventListener('fullscreenchange', () => { $('ceo').textContent = document.fullscreenElement ? 'Izađi' : 'Ceo ekran'; });
+
+  const velicina = new ResizeObserver(() => { platno.width = platno.height = Math.round(platno.clientWidth * Math.min(devicePixelRatio, 2)) || 1; });
+  velicina.observe(platno);
+  nova();
+  requestAnimationFrame(petlja);
+}
+</script>
+</body>
+</html>

@@ -55,10 +55,19 @@ article img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 #fajlovi strong{font:700 23px/1.2 Gabarito,sans-serif;overflow-wrap:anywhere}
 #fajlovi b{margin-left:auto;padding:9px 18px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600}
 #fajlovi a:hover b{background:var(--akcenat)}
+#igrica{background:light-dark(#c03120,#8a2419);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+#igrica p{margin-top:14px;max-width:34ch;font-size:19px;line-height:1.45}
+#igrica a{display:inline-block;margin-top:22px;padding:13px 26px;border-radius:8px;background:#ffd94a;color:#0d2f33;font-weight:600;text-decoration:none}
+#igrica a:hover{background:#fff}
+#igrica a:focus-visible{outline-color:#fff}
+#igrica svg{width:100%;height:auto}
+#instalacija{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:20px max(5vw,20px);background:#ffd94a;color:#0d2f33}
+#instalacija[hidden]{display:none}
+#dodaj{min-height:44px;padding:10px 20px;border:0;border-radius:8px;background:#0d2f33;color:#fff;font:inherit;font-weight:600}
 #o-meni{background:var(--nebo2)}
 #o-meni .napomena{color:inherit}
 footer{background:light-dark(#1f7350,#0d322f);color:#fff}
 footer .napomena{color:#dcefe5}
 @media(max-width:1200px){header{min-height:740px}.uvod{padding-top:16px}}
-@media(max-width:640px){#preuzimanja,#o-meni,footer{grid-template-columns:minmax(0,1fr)}header{min-height:720px}.uvod{padding-top:8px}.oblak{display:none}}
+@media(max-width:640px){#preuzimanja,#igrica,#o-meni,footer{grid-template-columns:minmax(0,1fr)}nav span{gap:4px 11px;flex-wrap:wrap;font-size:15px}header{min-height:720px}.uvod{padding-top:8px}.uvod p{font-size:17px}.oblak{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

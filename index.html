@@ -5,9 +5,12 @@
 <title>Stefanov sajt</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Stefanov lični sajt.">
+<meta name="theme-color" content="#5cc3d6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="slike/ikona-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 30 16H2z' fill='%23e8432e'/%3E%3Cpath d='M6 16h20v13H6z' fill='%23f3c64b'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@700;800&display=swap">
-<link rel="stylesheet" href="stil.css?v=3">
+<link rel="stylesheet" href="stil.css?v=4">
 </head>
 <body>
 
@@ -61,7 +64,7 @@
   </svg>
   <nav aria-label="Glavni meni">
     <a href="#pocetak">Stefan</a>
-    <span><a href="#objave">Objave</a><a href="#preuzimanja">Preuzimanja</a><a href="#o-meni">O meni</a><a href="#kontakt">Kontakt</a></span>
+    <span><a href="#objave">Objave</a><a href="#preuzimanja">Preuzimanja</a><a href="#igrica">Igrica</a><a href="#o-meni">O meni</a><a href="#kontakt">Kontakt</a></span>
   </nav>
   <div class="uvod" id="pocetak">
     <h1>Zdravo,<br>ja sam Stefan.</h1>
@@ -70,6 +73,12 @@
 </header>
 
 <main>
+  <!-- Vidi se samo na Android telefonu, dok sajt još nije dodat na početni ekran. -->
+  <aside id="instalacija" hidden>
+    <p>Dodaj ovaj sajt na telefon i otvaraj ga preko celog ekrana, kao aplikaciju.</p>
+    <button id="dodaj">Dodaj na telefon</button>
+  </aside>
+
   <section id="objave">
     <h2>Objave</h2>
     <!-- Objave se upisuju u fajl objave.js, ovde ne treba ništa menjati. -->
@@ -80,6 +89,21 @@
     <h2>Preuzimanja</h2>
     <!-- Fajlovi se upisuju u preuzimanja.js, ovde ne treba ništa menjati. -->
     <ul id="fajlovi"></ul>
+  </section>
+
+  <section id="igrica">
+    <div>
+      <h2>Zmijica</h2>
+      <p>Stara dobra igrica: skupljaj jabuke i čuvaj se ivice. Radi i na telefonu i na računaru.</p>
+      <a href="zmijica.html">Igraj zmijicu</a>
+    </div>
+    <svg viewBox="0 0 520 260" aria-hidden="true">
+      <path d="M30 205H170V65H300V205H400V120" fill="none" stroke="#7d1b11" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M30 205H170V65H300V205H400V120" fill="none" stroke="#ffd94a" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="400" cy="112" r="31" fill="#ffd94a"/>
+      <circle cx="387" cy="102" r="10" fill="#fff"/><circle cx="413" cy="102" r="10" fill="#fff"/><circle cx="387" cy="98" r="5" fill="#0d2f33"/><circle cx="413" cy="98" r="5" fill="#0d2f33"/>
+      <path d="M400 27q3-14 14-18" fill="none" stroke="#5b1a12" stroke-width="6" stroke-linecap="round"/><circle cx="400" cy="45" r="21" fill="#fff"/>
+    </svg>
   </section>
 
   <section id="o-meni">
@@ -131,6 +155,18 @@
     dodaj(a, 'span', f.vrsta);
     dodaj(a, 'b', 'Preuzmi');
   }
+
+  // Dugme "Dodaj na telefon": Chrome na Androidu sam javi kad je to moguće.
+  let ponuda;
+  const instalacija = document.getElementById('instalacija');
+  addEventListener('beforeinstallprompt', e => {
+    if (!/Android/i.test(navigator.userAgent)) return;
+    e.preventDefault();
+    ponuda = e;
+    instalacija.hidden = false;
+  });
+  document.getElementById('dodaj').addEventListener('click', () => { ponuda?.prompt(); instalacija.hidden = true; });
+  addEventListener('appinstalled', () => { instalacija.hidden = true; });
 }
 </script>
 </body>
