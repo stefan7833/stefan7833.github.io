@@ -7,7 +7,7 @@
 <meta name="description" content="Stefanov lični sajt.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 30 16H2z' fill='%23e8432e'/%3E%3Cpath d='M6 16h20v13H6z' fill='%23f3c64b'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@700;800&display=swap">
-<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="stil.css?v=2">
 </head>
 <body>
 
@@ -21,7 +21,7 @@
     <circle cx="985" cy="150" r="58" fill="var(--sunce)"/>
     <g fill="var(--oblak)">
       <path d="M1010 225c4-30 45-34 56-12 18-14 46 0 42 22h30c14 0 14 18 0 18H985c-18 0-14-28 25-28z"/>
-      <path d="M700 92c4-20 32-24 42-8 14-8 32 2 30 16h22c10 0 10 13 0 13H682c-13 0-10-21 18-21z"/>
+      <path class="oblak" d="M700 92c4-20 32-24 42-8 14-8 32 2 30 16h22c10 0 10 13 0 13H682c-13 0-10-21 18-21z"/>
     </g>
     <path d="M0 455C150 365 280 390 420 440S720 330 900 385s220 5 300-25v340H0z" fill="var(--brdo1)"/>
     <path d="M0 520c190-70 330-10 500-25s340-70 700-5v210H0z" fill="var(--brdo2)"/>
@@ -58,7 +58,7 @@
   </svg>
   <nav aria-label="Glavni meni">
     <a href="#pocetak">Stefan</a>
-    <span><a href="#objave">Objave</a><a href="#o-meni">O meni</a><a href="#kontakt">Kontakt</a></span>
+    <span><a href="#objave">Objave</a><a href="#preuzimanja">Preuzimanja</a><a href="#o-meni">O meni</a><a href="#kontakt">Kontakt</a></span>
   </nav>
   <div class="uvod" id="pocetak">
     <h1>Zdravo,<br>ja sam Stefan.</h1>
@@ -71,6 +71,12 @@
     <h2>Objave</h2>
     <!-- Objave se upisuju u fajl objave.js, ovde ne treba ništa menjati. -->
     <div id="lista"></div>
+  </section>
+
+  <section id="preuzimanja">
+    <h2>Preuzimanja</h2>
+    <!-- Fajlovi se upisuju u preuzimanja.js, ovde ne treba ništa menjati. -->
+    <ul id="fajlovi"></ul>
   </section>
 
   <section id="o-meni">
@@ -93,6 +99,7 @@
 </footer>
 
 <script src="objave.js"></script>
+<script src="preuzimanja.js"></script>
 <script>
 {
   const lista = document.getElementById('lista');
@@ -111,6 +118,16 @@
     for (const pasus of o.tekst.trim().split(/\n\s*\n/)) dodaj(a, 'p', pasus);
   }
   if (!OBJAVE.length) dodaj(lista, 'p', 'Još nema objava. Navrati uskoro.');
+
+  const fajlovi = document.getElementById('fajlovi');
+  for (const f of PREUZIMANJA) {
+    const a = dodaj(dodaj(fajlovi, 'li'), 'a');
+    a.href = f.fajl;
+    a.download = '';
+    dodaj(a, 'strong', f.naziv);
+    dodaj(a, 'span', f.vrsta);
+    dodaj(a, 'b', 'Preuzmi');
+  }
 }
 </script>
 </body>

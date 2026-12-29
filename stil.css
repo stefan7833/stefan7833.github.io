@@ -48,10 +48,17 @@ article img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .datum,.napomena{color:var(--tiho);font-size:15px}
 .veliko{font-size:clamp(21px,2.4vw,27px);line-height:1.4;max-width:34em;overflow-wrap:anywhere}
 .napomena{margin-top:14px}
-#o-meni,footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 28px}
+#preuzimanja,#o-meni,footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 28px}
+#preuzimanja{background:light-dark(#ffd94a,#17474a)}
+#fajlovi{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+#fajlovi a{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding-block:14px;border-bottom:2px solid var(--ink);text-decoration:none}
+#fajlovi strong{font:700 23px/1.2 Gabarito,sans-serif;overflow-wrap:anywhere}
+#fajlovi b{margin-left:auto;padding:9px 18px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600}
+#fajlovi a:hover b{background:var(--akcenat)}
 #o-meni{background:var(--nebo2)}
 #o-meni .napomena{color:inherit}
 footer{background:light-dark(#1f7350,#0d322f);color:#fff}
 footer .napomena{color:#dcefe5}
-@media(max-width:640px){#o-meni,footer{grid-template-columns:minmax(0,1fr)}header{min-height:690px}}
+@media(max-width:1200px){header{min-height:740px}.uvod{padding-top:16px}}
+@media(max-width:640px){#preuzimanja,#o-meni,footer{grid-template-columns:minmax(0,1fr)}header{min-height:720px}.uvod{padding-top:8px}.oblak{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
