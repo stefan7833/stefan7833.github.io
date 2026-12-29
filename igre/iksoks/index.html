@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<title>Iks-oks</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Iks-oks na Stefanovom sajtu.">
+<meta name="theme-color" content="#14513a">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../slike/ikona-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@700;800&display=swap">
+<link rel="stylesheet" href="../zajednicko/igre.css?v=2">
+<style>
+#tabla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:10px;--najvise:620px}
+body{--dno:220px}
+#tabla button{padding:0;border-radius:12px;background:#57ad7d}
+#tabla button:not([disabled]):hover{background:#6bbd8e}
+#tabla button[disabled]{cursor:default}
+#tabla .linija{background:#fff!important}
+#tabla svg{display:block;width:100%;height:100%;fill:none;stroke-width:13;stroke-linecap:round}
+.X{stroke:#b92c1e}.O{stroke:#14513a}
+.linija .O{stroke:#1f7350}
+#nivo{display:flex;gap:4px}
+#nivo button{padding:8px 12px}
+#nivo [aria-pressed=true]{background:#fff;color:#0d2f33}
+#rez{display:flex;gap:16px;font-size:17px}
+#rez b{font:800 22px Gabarito,sans-serif}
+.dno{flex-direction:column}
+</style>
+</head>
+<body>
+<header>
+  <a href="../../#igrice">Nazad</a>
+  <div><button id="ceo" hidden>Ceo ekran</button></div>
+</header>
+<main><div id="tabla"></div></main>
+<footer class="dno">
+  <p id="opis" aria-live="polite"></p>
+  <p id="rez"><span>Iks <b id="rX">0</b></span><span>Nerešeno <b id="rN">0</b></span><span>Oks <b id="rO">0</b></span></p>
+  <div id="nivo" role="group" aria-label="Protivnik">
+    <button data-n="lako">Lako</button><button data-n="tesko">Teško</button><button data-n="dvoje">Udvoje</button>
+  </div>
+  <button id="nova" class="glavno">Nova partija</button>
+</footer>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const LINIJE = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  const ZNAK = {
+    X: '<svg class="X" viewBox="0 0 100 100" aria-hidden="true"><path d="M28 28l44 44M72 28 28 72"/></svg>',
+    O: '<svg class="O" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="24"/></svg>',
+  };
+  const IME = { X: 'Iks', O: 'Oks' };
+  let polja, naPotezu, gotovo, nivo = 'lako', prvi = 'X', partija = 0;
+  const rez = { X: 0, O: 0, N: 0 };
+
+  const linija = p => LINIJE.find(([a, b, c]) => p[a] && p[a] === p[b] && p[a] === p[c]);
+  const prazna = p => p.flatMap((v, i) => v ? [] : [i]);
+  const protivRacunara = () => nivo !== 'dvoje';
+
+  // računar igra oksom: ocena je veća što brže pobeđuje
+  const oceni = (p, ko, dubina) => {
+    if (linija(p)) return ko === 'O' ? dubina - 10 : 10 - dubina;
+    const m = prazna(p);
+    if (!m.length) return 0;
+    const o = m.map(i => { p[i] = ko; const v = oceni(p, ko === 'O' ? 'X' : 'O', dubina + 1); p[i] = null; return v; });
+    return ko === 'O' ? Math.max(...o) : Math.min(...o);
+  };
+  const izaberi = () => {
+    const m = prazna(polja), slucajno = a => a[Math.floor(Math.random() * a.length)];
+    if (m.length === 9 || (nivo === 'lako' && Math.random() < .5)) return slucajno(m);
+    const o = m.map(i => { polja[i] = 'O'; const v = oceni(polja, 'X', 1); polja[i] = null; return v; });
+    return slucajno(m.filter((_, i) => o[i] === Math.max(...o)));
+  };
+
+  const prikazi = () => {
+    const l = linija(polja) || [];
+    [...$('tabla').children].forEach((b, i) => {
+      b.innerHTML = ZNAK[polja[i]] || '';
+      b.className = l.includes(i) ? 'linija' : '';
+      b.disabled = !!polja[i] || gotovo || (protivRacunara() && naPotezu === 'O');
+      b.setAttribute('aria-label', `Polje ${i + 1}, ${polja[i] ? IME[polja[i]] : 'prazno'}`);
+    });
+    for (const k in rez) $('r' + k).textContent = rez[k];
+    for (const b of $('nivo').children) b.setAttribute('aria-pressed', b.dataset.n === nivo);
+  };
+
+  const odigraj = i => {
+    polja[i] = naPotezu;
+    const pobeda = linija(polja);
+    if (pobeda || !prazna(polja).length) {
+      gotovo = true;
+      rez[pobeda ? naPotezu : 'N']++;
+      $('opis').textContent = !pobeda ? 'Nerešeno!' : !protivRacunara() ? `${IME[naPotezu]} pobeđuje!` : naPotezu === 'X' ? 'Pobeda je tvoja!' : 'Računar pobeđuje.';
+      return prikazi();
+    }
+    naPotezu = naPotezu === 'X' ? 'O' : 'X';
+    sledeci();
+  };
+  const sledeci = () => {
+    const racunar = protivRacunara() && naPotezu === 'O';
+    $('opis').textContent = racunar ? 'Računar razmišlja…' : protivRacunara() ? 'Ti si iks. Izaberi polje.' : `Na potezu je ${IME[naPotezu].toLowerCase()}.`;
+    prikazi();
+    const p = partija;
+    if (racunar) setTimeout(() => { if (p === partija) odigraj(izaberi()); }, 450);
+  };
+  const nova = () => {
+    partija++; polja = Array(9).fill(null); gotovo = false;
+    naPotezu = prvi; prvi = prvi === 'X' ? 'O' : 'X';   // prvi potez ide naizmenično
+    sledeci();
+  };
+
+  $('tabla').innerHTML = '<button></button>'.repeat(9);
+  $('tabla').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b && !b.disabled) odigraj([...$('tabla').children].indexOf(b));
+  });
+  $('nivo').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    nivo = b.dataset.n; rez.X = rez.O = rez.N = 0; prvi = 'X';
+    nova();
+  });
+  $('nova').addEventListener('click', nova);
+  nova();
+}
+</script>
+<script src="../zajednicko/igre.js?v=2"></script>
+</body>
+</html>

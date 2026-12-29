@@ -1,4 +1,4 @@
-// Ovaj fajl pokreće stranicu. Sadržaj se menja u drugim fajlovima:
+// Ovaj fajl pokreće stranicu. Sadržaj se menja u folderu "sadrzaj":
 // objave.js, galerija.js, preporuke.js, linkovi.js i preuzimanja.js
 {
   const $ = id => document.getElementById(id);

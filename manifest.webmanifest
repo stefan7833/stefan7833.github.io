@@ -14,5 +14,5 @@
     { "src": "slike/ikona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "slike/ikona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
-  "shortcuts": [{ "name": "Zmijica", "url": "zmijica.html" }]
+  "shortcuts": [{ "name": "Zmijica", "url": "igre/zmijica/" }]
 }
