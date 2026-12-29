@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="slike/ikona-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 30 16H2z' fill='%23e8432e'/%3E%3Cpath d='M6 16h20v13H6z' fill='%23f3c64b'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@700;800&display=swap">
-<link rel="stylesheet" href="stil.css?v=4">
+<link rel="stylesheet" href="stil.css?v=5">
 </head>
 <body>
 
@@ -21,7 +21,7 @@
       <linearGradient id="trava" x1="0" y1="0" x2="1" y2="1"><stop stop-color="var(--trava1)"/><stop offset="1" stop-color="var(--trava2)"/></linearGradient>
     </defs>
     <rect x="-900" width="3000" height="700" fill="url(#nebo)"/>
-    <circle cx="985" cy="150" r="58" fill="var(--sunce)"/>
+    <g id="sunce"><title>Dan ili noć</title><circle cx="985" cy="150" r="58" fill="var(--sunce)"/></g>
     <g fill="var(--oblak)">
       <path d="M1010 225c4-30 45-34 56-12 18-14 46 0 42 22h30c14 0 14 18 0 18H985c-18 0-14-28 25-28z"/>
       <path class="oblak" d="M700 92c4-20 32-24 42-8 14-8 32 2 30 16h22c10 0 10 13 0 13H682c-13 0-10-21 18-21z"/>
@@ -40,7 +40,8 @@
     <path d="M462 300c44 0 62 36 54 64 26 20 16 72-22 78-22 14-50 12-64 0-40-4-52-54-24-78-10-32 14-64 56-64z" fill="var(--krosnja)"/>
     <path d="M462 300c-42 0-66 32-56 64-28 24-16 74 24 78 14 12 42 14 64 0-46 0-66-34-54-66-14-30-6-62 22-76z" fill="var(--krosnja2)"/>
     </g>
-    <!-- kuća -->
+    <!-- kuća vodi na O meni -->
+    <a href="#o-meni" tabindex="-1"><title>O meni</title>
     <path d="M640 440h105v108H640z" fill="var(--zid)"/>
     <path d="M745 440h55v104l-55 4z" fill="var(--zid2)"/>
     <path d="M738 338h20v40h-20z" fill="var(--zid2)"/>
@@ -51,20 +52,28 @@
     <path d="M652 474h28v32h-28zM764 470h20v30h-20z" fill="var(--prozor)"/>
     <path d="M666 474v32M652 490h28M774 470v30M764 485h20" stroke="var(--zid)" stroke-width="2.5"/>
     <circle cx="692" cy="424" r="10" fill="var(--prozor)"/>
-    <!-- štrik sa papirima -->
+    </a>
+    <!-- štrik sa papirima vodi na objave -->
+    <a href="#objave" tabindex="-1"><title>Objave</title>
     <path d="M476 434q82 44 164 22" fill="none" stroke="var(--stablo)" stroke-width="2.5"/>
     <path d="m496 445 30 9-7 38-30-8z" fill="var(--papir)"/>
     <path d="m537 456 30 4-3 36-30-4z" fill="var(--krov)"/>
     <path d="m580 461 32-1 2 38-32 2z" fill="var(--sunce)"/>
-    <!-- sanduče -->
+    </a>
+    <!-- sanduče vodi na kontakt -->
+    <a href="#kontakt" tabindex="-1"><title>Kontakt</title>
     <path d="M846 520h7v48h-7z" fill="var(--stablo)"/><path d="M828 522v-16c0-15 24-15 24 0v16z" fill="var(--krov2)"/><path d="M840 495h26c10 0 12 6 12 12v15h-26v-16c0-7-4-11-12-11z" fill="var(--krov)"/>
+    </a>
     <!-- žbunje -->
     <path d="M905 578c-4-34 34-44 48-22 22-14 50 2 44 28z" fill="var(--krosnja2)"/><path d="M925 580c0-24 30-28 38-10 16-8 34 0 32 14z" fill="var(--krosnja)"/>
     <path d="M250 610c-4-30 32-40 46-18 22-10 44 4 38 24z" fill="var(--krosnja2)"/>
   </svg>
   <nav aria-label="Glavni meni">
     <a href="#pocetak">Stefan</a>
-    <span><a href="#objave">Objave</a><a href="#preuzimanja">Preuzimanja</a><a href="#igrica">Igrica</a><a href="#o-meni">O meni</a><a href="#kontakt">Kontakt</a></span>
+    <button popovertarget="meni">Meni</button>
+    <span id="meni" popover>
+      <a href="#objave">Objave</a><a href="#galerija">Galerija</a><a href="#preporuke">Preporuke</a><a href="#linkovi">Linkovi</a><a href="#igrice">Igrice</a><a href="#alati">Alati</a><a href="#preuzimanja">Preuzimanja</a><a href="#o-meni">O meni</a><a href="#kontakt">Kontakt</a>
+    </span>
   </nav>
   <div class="uvod" id="pocetak">
     <h1>Zdravo,<br>ja sam Stefan.</h1>
@@ -85,25 +94,80 @@
     <div id="lista"></div>
   </section>
 
-  <section id="preuzimanja">
-    <h2>Preuzimanja</h2>
-    <!-- Fajlovi se upisuju u preuzimanja.js, ovde ne treba ništa menjati. -->
-    <ul id="fajlovi"></ul>
+  <section id="galerija">
+    <h2>Galerija</h2>
+    <!-- Slike se upisuju u galerija.js -->
+    <div id="slike"></div>
   </section>
 
-  <section id="igrica">
+  <section id="preporuke">
+    <h2>Preporuke</h2>
+    <!-- Preporuke se upisuju u preporuke.js -->
+    <div id="korice"></div>
+  </section>
+
+  <section id="linkovi">
+    <h2>Korisni linkovi</h2>
+    <!-- Linkovi se upisuju u linkovi.js -->
+    <ul id="adrese" class="spisak"></ul>
+  </section>
+
+  <section id="igrice">
+    <h2>Igrice</h2>
     <div>
-      <h2>Zmijica</h2>
-      <p>Stara dobra igrica: skupljaj jabuke i čuvaj se ivice. Radi i na telefonu i na računaru.</p>
-      <a href="zmijica.html">Igraj zmijicu</a>
-    </div>
-    <svg viewBox="0 0 520 260" aria-hidden="true">
+      <a href="zmijica.html">
+        <svg viewBox="0 0 520 260" aria-hidden="true">
       <path d="M30 205H170V65H300V205H400V120" fill="none" stroke="#7d1b11" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M30 205H170V65H300V205H400V120" fill="none" stroke="#ffd94a" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
       <circle cx="400" cy="112" r="31" fill="#ffd94a"/>
       <circle cx="387" cy="102" r="10" fill="#fff"/><circle cx="413" cy="102" r="10" fill="#fff"/><circle cx="387" cy="98" r="5" fill="#0d2f33"/><circle cx="413" cy="98" r="5" fill="#0d2f33"/>
       <path d="M400 27q3-14 14-18" fill="none" stroke="#5b1a12" stroke-width="6" stroke-linecap="round"/><circle cx="400" cy="45" r="21" fill="#fff"/>
     </svg>
+        <strong>Zmijica</strong>
+        <span>Skupljaj jabuke i čuvaj se ivice.</span>
+      </a>
+      <a href="memorija.html">
+        <svg viewBox="0 0 520 260" aria-hidden="true"><g fill="#ffd94a"><rect x="60" y="45" width="120" height="170" rx="14"/><rect x="340" y="45" width="120" height="170" rx="14"/></g><rect x="200" y="45" width="120" height="170" rx="14" fill="#7d1b11"/><circle cx="260" cy="130" r="24" fill="#ffd94a"/><g id="kucica"><path d="M90 128h60v46H90z" fill="#fff"/><path d="m120 84-44 46h88z" fill="#c03120"/><path d="M111 146h18v28h-18z" fill="#7d1b11"/></g><use href="#kucica" x="280"/></svg>
+        <strong>Memorija</strong>
+        <span>Pronađi osam parova u što manje poteza.</span>
+      </a>
+      <a href="iksoks.html">
+        <svg viewBox="0 0 520 260" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M220 30v200M300 30v200M160 90h200M160 170h200" stroke="#7d1b11" stroke-width="10"/><path d="m170 40 34 34m0-34-34 34M243 113l34 34m0-34-34 34M316 186l34 34m0-34-34 34" stroke="#ffd94a" stroke-width="14"/><g stroke="#fff" stroke-width="12"><circle cx="260" cy="57" r="18"/><circle cx="333" cy="130" r="18"/></g></g></svg>
+        <strong>Iks-oks</strong>
+        <span>Protiv računara ili udvoje na istom telefonu.</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="alati">
+    <h2>Mali alati</h2>
+    <div>
+      <article>
+        <h3>Kockica</h3>
+        <div id="kockice" role="img" aria-label="Kockice"></div>
+        <p id="zbir" aria-live="polite">Baci pa vidi.</p>
+        <p class="dugmad"><button id="baci1">Baci jednu</button><button id="baci2">Baci dve</button></p>
+      </article>
+      <article>
+        <h3>Odbrojavanje</h3>
+        <p id="ostalo"></p>
+        <p id="do"></p>
+        <p class="dugmad"><label for="datum">Drugi datum</label><input type="date" id="datum"></p>
+      </article>
+      <article>
+        <h3>Ko odlučuje?</h3>
+        <label for="predlozi">Upiši predloge, odvojene zarezom</label>
+        <textarea id="predlozi" rows="2">pica, palačinke, supa</textarea>
+        <p id="odluka" aria-live="polite">Kad niko ne može da izabere.</p>
+        <p class="dugmad"><button id="odluci">Odluči umesto mene</button></p>
+      </article>
+    </div>
+  </section>
+
+  <section id="preuzimanja">
+    <h2>Preuzimanja</h2>
+    <!-- Fajlovi se upisuju u preuzimanja.js, ovde ne treba ništa menjati. -->
+    <ul id="fajlovi" class="spisak"></ul>
   </section>
 
   <section id="o-meni">
@@ -125,49 +189,17 @@
   </div>
 </footer>
 
+<dialog id="uvecano" aria-label="Uvećana slika">
+  <img alt="">
+  <p></p>
+  <div><button id="pre">Prethodna</button><button id="sled">Sledeća</button><button id="zatvori">Zatvori</button></div>
+</dialog>
+
 <script src="objave.js"></script>
+<script src="galerija.js"></script>
+<script src="preporuke.js"></script>
+<script src="linkovi.js"></script>
 <script src="preuzimanja.js"></script>
-<script>
-{
-  const lista = document.getElementById('lista');
-  const dodaj = (gde, tag, tekst, klasa) => {
-    const e = document.createElement(tag);
-    if (tekst) e.textContent = tekst;
-    if (klasa) e.className = klasa;
-    gde.append(e);
-    return e;
-  };
-  for (const o of OBJAVE) {
-    const a = dodaj(lista, 'article');
-    if (o.slika) { const s = dodaj(a, 'img'); s.src = o.slika; s.alt = o.opisSlike || ''; }
-    dodaj(a, 'p', o.datum, 'datum');
-    dodaj(a, 'h3', o.naslov);
-    for (const pasus of o.tekst.trim().split(/\n\s*\n/)) dodaj(a, 'p', pasus);
-  }
-  if (!OBJAVE.length) dodaj(lista, 'p', 'Još nema objava. Navrati uskoro.');
-
-  const fajlovi = document.getElementById('fajlovi');
-  for (const f of PREUZIMANJA) {
-    const a = dodaj(dodaj(fajlovi, 'li'), 'a');
-    a.href = f.fajl;
-    a.download = '';
-    dodaj(a, 'strong', f.naziv);
-    dodaj(a, 'span', f.vrsta);
-    dodaj(a, 'b', 'Preuzmi');
-  }
-
-  // Dugme "Dodaj na telefon": Chrome na Androidu sam javi kad je to moguće.
-  let ponuda;
-  const instalacija = document.getElementById('instalacija');
-  addEventListener('beforeinstallprompt', e => {
-    if (!/Android/i.test(navigator.userAgent)) return;
-    e.preventDefault();
-    ponuda = e;
-    instalacija.hidden = false;
-  });
-  document.getElementById('dodaj').addEventListener('click', () => { ponuda?.prompt(); instalacija.hidden = true; });
-  addEventListener('appinstalled', () => { instalacija.hidden = true; });
-}
-</script>
+<script src="sajt.js?v=1"></script>
 </body>
 </html>

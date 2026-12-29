@@ -9,27 +9,13 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="slike/ikona-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@700;800&display=swap">
+<link rel="stylesheet" href="igre.css">
 <style>
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
-body{color-scheme:dark;background:#14513a;color:#fff;font:17px/1.45 Figtree,system-ui,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-header{display:flex;align-items:center;gap:8px 20px;padding:8px max(16px,calc((100vw - 760px)/2))}
-header p{margin:0}
-header b{font:800 24px Gabarito,sans-serif;font-variant-numeric:tabular-nums}
-header div{margin-left:auto;display:flex;gap:8px}
-a{color:inherit;display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:4px}
-button{font:600 17px Figtree,system-ui,sans-serif;min-height:44px;border:0;border-radius:8px;padding:8px 16px;background:#0d3627;color:#fff;cursor:pointer;touch-action:manipulation}
-button:hover{background:#0a2a1f}
-a:focus-visible,button:focus-visible{outline:3px solid #ffd94a;outline-offset:2px}
-main{position:relative;container-type:size;display:grid;place-items:center;margin:0 12px}
-#tabla{position:relative;width:min(100cqw,100cqh);height:min(100cqw,100cqh)}
+body{touch-action:none}
 canvas{display:block;width:100%;height:100%;border-radius:10px}
 #poruka{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:16px;text-align:center;background:#0d3627d9;border-radius:10px}
-#poruka[hidden],[hidden]{display:none}
-h1{font:800 clamp(34px,9cqw,56px)/1.05 Gabarito,sans-serif;margin:0}
+h1{font-size:clamp(34px,9cqw,56px)}
 #poruka p{margin:0;max-width:30ch}
-#kreni{background:#ffd94a;color:#0d2f33;font-size:19px;padding:12px 28px}
-#kreni:hover{background:#ffe683}
 #strelice{display:none;grid-template-columns:repeat(3,72px);justify-content:center;gap:6px;padding:10px 0 14px}
 #strelice button{height:54px;padding:0;display:grid;place-items:center;touch-action:none}
 #strelice button:active{background:#ffd94a;color:#0d2f33}
@@ -38,13 +24,12 @@ h1{font:800 clamp(34px,9cqw,56px)/1.05 Gabarito,sans-serif;margin:0}
 #strelice [data-s=levo]{grid-column:1}
 footer{min-height:12px}
 @media(pointer:coarse) and (orientation:portrait){#strelice{display:grid}}
-header p,header button{white-space:nowrap}
-@media(max-width:430px){div:has(#pauza:not([hidden]))>#ceo{display:none}header{gap:12px;font-size:15px}header b{font-size:20px}}
+@media(max-width:430px){div:has(#pauza:not([hidden]))>#ceo{display:none}}
 </style>
 </head>
 <body>
 <header>
-  <a href="./">Nazad</a>
+  <a href="./#igrice">Nazad</a>
   <p>Poeni <b id="poeni" aria-live="polite">0</b></p>
   <p>Rekord <b id="rekord">0</b></p>
   <div>
@@ -58,7 +43,7 @@ header p,header button{white-space:nowrap}
     <div id="poruka">
       <h1 id="naslov">Zmijica</h1>
       <p id="opis">Skupljaj jabuke i pazi da ne udariš u ivicu ili u sebe. Na telefonu prevlači prstom, na računaru koristi strelice.</p>
-      <button id="kreni">Igraj</button>
+      <button id="kreni" class="glavno">Igraj</button>
     </div>
   </div>
 </main>
@@ -224,17 +209,12 @@ header p,header button{white-space:nowrap}
   $('pauza').addEventListener('click', pauziraj);
   document.addEventListener('visibilitychange', () => { if (document.hidden) pauziraj(); });
 
-  const vecCeo = matchMedia('(display-mode: fullscreen)').matches;
-  $('ceo').hidden = !document.fullscreenEnabled || vecCeo;
-  $('ceo').addEventListener('click', () =>
-    (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen({ navigationUI: 'hide' })).catch(() => {}));
-  document.addEventListener('fullscreenchange', () => { $('ceo').textContent = document.fullscreenElement ? 'Izađi' : 'Ceo ekran'; });
-
   const velicina = new ResizeObserver(() => { platno.width = platno.height = Math.round(platno.clientWidth * Math.min(devicePixelRatio, 2)) || 1; });
   velicina.observe(platno);
   nova();
   requestAnimationFrame(petlja);
 }
 </script>
+<script src="igre.js"></script>
 </body>
 </html>
