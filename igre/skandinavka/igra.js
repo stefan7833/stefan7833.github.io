@@ -1,6 +1,6 @@
 {
   const $ = id => document.getElementById(id);
-  const SIRINA = 9;
+  const sirinaNivoa = n => NIVOI[n - 1].b || 9;
   const TASTERI = ['LJ','NJ','E','R','T','Z','U','I','O','P','Š', 'A','S','D','F','G','H','J','K','L','Č','Ć', 'DŽ','C','V','B','N','M','Đ','Ž'];
   const naSlova = rec => rec.match(/LJ|NJ|DŽ|./g);   // LJ, NJ i DŽ idu u jedno polje
 
@@ -14,26 +14,27 @@
   const sacuvaj = () => { try { localStorage.setItem('skandinavka', JSON.stringify(stanje)); } catch {} };
 
   /* ---------- izbor nivoa ---------- */
-  const brojPolja = n => new Set(NIVOI[n - 1].w.flatMap(polja)).size;
-  function polja([p, uspravno, , rec]) { return naSlova(rec).map((_, i) => p + i * (uspravno ? SIRINA : 1)); }
+  const brojPolja = n => new Set(NIVOI[n - 1].w.flatMap(r => polja(r, sirinaNivoa(n)))).size;
+  function polja([p, uspravno, , rec], sirina) { return naSlova(rec).map((_, i) => p + i * (uspravno ? sirina : 1)); }
 
   const prikaziIzbor = () => {
     ucitaj();
     const gotov = new Set(stanje.gotovi);
-    $('predjeno').textContent = gotov.size === NIVOI.length ? 'Svaka čast, pređeno je svih 100 nivoa!' : `Pređeno ${gotov.size} od ${NIVOI.length} nivoa.`;
+    $('predjeno').textContent = gotov.size === NIVOI.length ? 'Svaka čast, pređeni su svi nivoi!' : `Pređeno ${gotov.size} od ${NIVOI.length}.`;
     let sledeci = stanje.zadnji;
     for (let i = 0; i < NIVOI.length && gotov.has(sledeci); i++) sledeci = sledeci % NIVOI.length + 1;
     $('nastavi').href = '#' + sledeci;
     $('nastavi').textContent = `${stanje.slova[sledeci] ? 'Nastavi' : 'Igraj'} nivo ${sledeci}`;
     $('nivoi').innerHTML = NIVOI.map((_, i) => {
       const n = i + 1, upisano = Object.keys(stanje.slova[n] || {}).length;
-      if (gotov.has(n)) return `<a href="#${n}" class="gotov" aria-label="Nivo ${n}, pređen">${n}<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 11 5 5 9-12"/></svg></a>`;
-      return `<a href="#${n}" aria-label="Nivo ${n}${upisano ? ', započet' : ''}">${n}${upisano ? `<i style="width:${Math.max(8, 100 * upisano / brojPolja(n))}%"></i>` : ''}</a>`;
+      const velik = sirinaNivoa(n) > 9 ? ' velik' : '';
+      if (gotov.has(n)) return `<a href="#${n}" class="gotov${velik}" aria-label="Nivo ${n}, pređen">${n}<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 11 5 5 9-12"/></svg></a>`;
+      return `<a href="#${n}" class="${velik}" aria-label="Nivo ${n}${upisano ? ', započet' : ''}">${n}${upisano ? `<i style="width:${Math.max(8, 100 * upisano / brojPolja(n))}%"></i>` : ''}</a>`;
     }).join('');
   };
 
   /* ---------- tabla ---------- */
-  let nivo = 0, reci, resenje, upis, celija, tu, rec, zadnjeUpisano, zavrsen;
+  let nivo = 0, sirina = 9, reci, resenje, upis, celija, tu, rec, zadnjeUpisano, zavrsen;
 
   // strelica u prvom polju reči: opis je levo ili gore, a reč ide desno ili dole
   const STRELICE = {
@@ -47,10 +48,10 @@
 
   const otvori = n => {
     ucitaj();
-    nivo = n; stanje.zadnji = n; sacuvaj();
+    nivo = n; sirina = sirinaNivoa(n); stanje.zadnji = n; sacuvaj();
     const { h, p: [sr, sk], s, w } = NIVOI[n - 1];
-    const pocetakSlike = sr * SIRINA + sk;
-    reci = w.map(r => ({ polja: polja(r), uspravno: !!r[1], opisPolje: r[2], opis: r[4], slova: naSlova(r[3]) }));
+    const pocetakSlike = sr * sirina + sk;
+    reci = w.map(r => ({ polja: polja(r, sirina), uspravno: !!r[1], opisPolje: r[2], opis: r[4], slova: naSlova(r[3]) }));
     resenje = {};
     for (const r of reci) r.polja.forEach((p, i) => { resenje[p] = r.slova[i]; });
     upis = { ...stanje.slova[n] };
@@ -66,9 +67,9 @@
     // u duplom polju gornji opis vodi desno, donji dole
     const red = i => (reci[i].polja[0] === reci[i].opisPolje + 1 ? 0 : 2) + reci[i].uspravno;
     let html = '';
-    for (let p = 0; p < h * SIRINA; p++) {
-      const dr = Math.floor(p / SIRINA) - sr, dk = p % SIRINA - sk;
-      const mesto = `style="grid-area:${Math.floor(p / SIRINA) + 1}/${p % SIRINA + 1}"`;
+    for (let p = 0; p < h * sirina; p++) {
+      const dr = Math.floor(p / sirina) - sr, dk = p % sirina - sk;
+      const mesto = `style="grid-area:${Math.floor(p / sirina) + 1}/${p % sirina + 1}"`;
       if (p === pocetakSlike) html += `<div class="slika" data-rec="${reci.findIndex(r => r.opisPolje < 0)}" style="grid-area:${sr + 1}/${sk + 1}/span 3/span 3"><img src="slike/${s}.svg" alt="Slika koju treba pogoditi"></div>`;
       else if (dr >= 0 && dr < 3 && dk >= 0 && dk < 3) continue;
       else if (p in resenje) html += `<div class="slovo" data-p="${p}" ${mesto}><span></span>${strelice[p] ? `<svg viewBox="0 0 100 100" aria-hidden="true">${strelice[p]}</svg>` : ''}</div>`;
@@ -76,12 +77,14 @@
     }
     $('mreza').innerHTML = html;
     $('igra').style.setProperty('--redova', h);
+    $('igra').style.setProperty('--kolona', sirina);
+    $('igra').classList.toggle('siroka', sirina > 9);
     celija = {};
     for (const c of $('mreza').querySelectorAll('.slovo')) celija[c.dataset.p] = c;
     for (const p in resenje) ispisi(p);
     $('broj').textContent = 'Nivo ' + n;
     $('obrisi').textContent = 'Obriši sve';
-    $('okvir').scrollTop = 0;
+    $('okvir').scrollTo(0, 0);
     zavrsen = false; zadnjeUpisano = null;
     const prva = reci.findIndex(r => r.polja.includes(Math.min(...Object.keys(resenje))));
     izaberiRec(prva, false);
@@ -119,7 +122,7 @@
     $('mreza').querySelector(`[data-rec="${rec}"]`).classList.add('rec');
     celija[tu].classList.add('tu');
     $('opis').textContent = `${r.opis} (${r.polja.length})`;
-    if (pomeri) celija[tu].scrollIntoView({ block: 'nearest' });
+    if (pomeri) celija[tu].scrollIntoView({ block: 'nearest', inline: 'nearest' });
   };
   const izaberiRec = (i, pomeri) => {
     rec = i;
@@ -197,7 +200,7 @@
       zadnjeUpisano = null;
       const [d, uspravno] = strelica;
       if (reci[rec].uspravno !== uspravno && recIz(tu, uspravno) >= 0) izaberiPolje(tu, uspravno);
-      else for (let p = tu + d * (uspravno ? SIRINA : 1); p >= 0 && p < NIVOI[nivo - 1].h * SIRINA && (uspravno || Math.floor(p / SIRINA) === Math.floor(tu / SIRINA)); p += d * (uspravno ? SIRINA : 1))
+      else for (let p = tu + d * (uspravno ? sirina : 1); p >= 0 && p < NIVOI[nivo - 1].h * sirina && (uspravno || Math.floor(p / sirina) === Math.floor(tu / sirina)); p += d * (uspravno ? sirina : 1))
         if (p in resenje) { izaberiPolje(p, uspravno); break; }
     } else return;
     e.preventDefault();
